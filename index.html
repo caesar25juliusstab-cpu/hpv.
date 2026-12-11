@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c3a">
+  <title>HPV vaccination questionnaire · Student survey</title>
+  <link rel="stylesheet" href="./static/site.css">
+  <script src="./static/app.js" defer></script>
+</head>
+<body><header class="site-header">
+  <a class="brand" href="./" aria-label="HPV student questionnaire home">
+    <span class="brand-symbol" aria-hidden="true">H</span>
+    <span><strong>Student Health Survey</strong><small>HPV vaccination questionnaire</small></span>
+  </a>
+  <div class="header-actions">
+    <span class="secure-label"><span class="secure-dot"></span>Preview only</span>
+  </div>
+</header>
+
+<main class="page-shell">
+  <div class="preview-notice" role="status">Interactive preview only — submissions are disabled and answers are not collected.</div>
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">MEDICAL STUDENT QUESTIONNAIRE</p>
+      <h1>HPV vaccination:<br><span>knowledge, attitudes &amp; acceptance</span></h1>
+      <p class="hero-description">Please answer each item honestly. There are no right or wrong answers for the attitude, acceptance and barrier sections.</p>
+      <div class="hero-facts">
+        <span><b class="fact-icon">05</b> sections</span>
+        <span><b class="fact-icon">≈</b> 8–10 minutes</span>
+        <span><b class="fact-icon">0</b> responses are collected in preview</span>
+      </div>
+    </div>
+    <aside class="privacy-card" id="privacy">
+      <div class="privacy-icon" aria-hidden="true">⌑</div>
+      <div>
+        <p class="privacy-title">Preview mode</p>
+        <p>This page is a visual and interactive preview. It does not store or send questionnaire responses.</p>
+        <p class="privacy-footnote">Please participate only after reviewing the study information provided by your institution or study team.</p>
+      </div>
+    </aside>
+  </section>
+
+  <nav class="section-nav" aria-label="Questionnaire sections">
+    <a href="#section-a"><span>A</span> About you</a>
+    <a href="#section-b"><span>B</span> Knowledge</a>
+    <a href="#section-c"><span>C</span> Attitude</a>
+    <a href="#section-d"><span>D</span> Acceptance</a>
+    <a href="#section-e"><span>E</span> Barriers</a>
+  </nav>
+
+  <form id="survey-form" novalidate>
+    <div class="completion-panel" aria-live="polite">
+      <div class="completion-copy"><span class="completion-title">Your progress</span><span id="completion-text">Complete the required questions to submit.</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Questionnaire completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <span id="progress-percent">0%</span>
+    </div>
+
+    <section class="form-section" id="section-a">
+      <div class="section-heading">
+        <div class="section-letter">A</div>
+        <div><p class="eyebrow">SECTION A</p><h2>Demographic &amp; academic details</h2><p>Tell us a little about yourself. Fields marked <span class="required-star">*</span> are required.</p></div>
+      </div>
+      <div class="identity-grid">
+        <div class="field-card">
+          <label for="student-name">Student name <span class="required-star">*</span></label>
+          <input id="student-name" name="student_name" type="text" maxlength="120" autocomplete="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="field-card">
+          <label for="registration-number">University registration number <span class="required-star">*</span></label>
+          <input id="registration-number" name="registration_number" type="text" maxlength="80" autocomplete="off" placeholder="Enter your registration number" required>
+          <small>Responses are not stored in this preview.</small>
+        </div>
+      </div>
+      <div class="question-grid">
+        <div class="field-card compact-field">
+          <label for="age">Age (years) <span class="required-star">*</span></label>
+          <input id="age" name="age" type="number" min="16" max="100" step="1" inputmode="numeric" placeholder="e.g. 22" required>
+        </div>
+        <fieldset class="field-card">
+          <legend>Gender <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="gender" value="Male" required><span class="choice-mark"></span><span class="choice-text">Male</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Female" required><span class="choice-mark"></span><span class="choice-text">Female</span></label>
+            <label class="choice"><input type="radio" name="gender" value="Prefer not to say" required><span class="choice-mark"></span><span class="choice-text">Prefer not to say</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card track-card">
+          <legend>Current medical programme <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="program_type" value="MBBS" required><span class="choice-mark"></span><span class="choice-text">MBBS / Internship</span></label>
+            <label class="choice"><input type="radio" name="program_type" value="Postgraduate" required><span class="choice-mark"></span><span class="choice-text">Postgraduate</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card year-card" data-track="MBBS" hidden>
+          <legend>Year of MBBS study <span class="required-star">*</span></legend>
+          <div class="inline-options wrap-options">
+            <label class="choice"><input type="radio" name="mbbs_year" value="First year"><span class="choice-mark"></span><span class="choice-text">First year</span></label>
+            <label class="choice"><input type="radio" name="mbbs_year" value="Second year"><span class="choice-mark"></span><span class="choice-text">Second year</span></label>
+            <label class="choice"><input type="radio" name="mbbs_year" value="Third year"><span class="choice-mark"></span><span class="choice-text">Third year</span></label>
+            <label class="choice"><input type="radio" name="mbbs_year" value="Final year"><span class="choice-mark"></span><span class="choice-text">Final year</span></label>
+            <label class="choice"><input type="radio" name="mbbs_year" value="Internship"><span class="choice-mark"></span><span class="choice-text">Internship</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card year-card" data-track="Postgraduate" hidden>
+          <legend>Year of postgraduate study <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="pg_year" value="First year"><span class="choice-mark"></span><span class="choice-text">First year</span></label>
+            <label class="choice"><input type="radio" name="pg_year" value="Second year"><span class="choice-mark"></span><span class="choice-text">Second year</span></label>
+            <label class="choice"><input type="radio" name="pg_year" value="Third year"><span class="choice-mark"></span><span class="choice-text">Third year</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card">
+          <legend>Residence <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="residence" value="Urban" required><span class="choice-mark"></span><span class="choice-text">Urban</span></label>
+            <label class="choice"><input type="radio" name="residence" value="Rural" required><span class="choice-mark"></span><span class="choice-text">Rural</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card">
+          <legend>Have you received formal teaching regarding HPV or cervical cancer? <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="formal_teaching" value="Yes" required><span class="choice-mark"></span><span class="choice-text">Yes</span></label>
+            <label class="choice"><input type="radio" name="formal_teaching" value="No" required><span class="choice-mark"></span><span class="choice-text">No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card">
+          <legend>Family history of cervical cancer <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="family_history" value="Yes" required><span class="choice-mark"></span><span class="choice-text">Yes</span></label>
+            <label class="choice"><input type="radio" name="family_history" value="No" required><span class="choice-mark"></span><span class="choice-text">No</span></label>
+            <label class="choice"><input type="radio" name="family_history" value="Don't know" required><span class="choice-mark"></span><span class="choice-text">Don't know</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field-card">
+          <legend>Have you ever received any dose of HPV vaccine? <span class="required-star">*</span></legend>
+          <div class="inline-options">
+            <label class="choice"><input type="radio" name="vaccine_status" value="Yes" required><span class="choice-mark"></span><span class="choice-text">Yes</span></label>
+            <label class="choice"><input type="radio" name="vaccine_status" value="No" required><span class="choice-mark"></span><span class="choice-text">No</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="form-section" id="section-b">
+      <div class="section-heading">
+        <div class="section-letter">B</div>
+        <div><p class="eyebrow">SECTION B</p><h2>Knowledge regarding HPV vaccination</h2><p>Choose the most appropriate answer. Choose one unless the question says “Select all that apply.”</p></div>
+      </div>
+      <div class="question-stack"><article class="question-card" data-qid="k1">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">01</span><span>HPV is mainly transmitted through:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k1" value="Respiratory droplets" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Respiratory droplets</span></label>
+<label class="choice"><input type="radio" name="k1" value="Sexual contact" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Sexual contact</span></label>
+<label class="choice"><input type="radio" name="k1" value="Contaminated food and water" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Contaminated food and water</span></label>
+<label class="choice"><input type="radio" name="k1" value="Mosquito bites" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Mosquito bites</span></label>
+<label class="choice"><input type="radio" name="k1" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k2">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">02</span><span>HPV infection can occur even without symptoms.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k2" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k2" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k2" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k3">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">03</span><span>HPV infection primarily affects:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k3" value="Only males" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Only males</span></label>
+<label class="choice"><input type="radio" name="k3" value="Only females" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Only females</span></label>
+<label class="choice"><input type="radio" name="k3" value="Both males and females" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Both males and females</span></label>
+<label class="choice"><input type="radio" name="k3" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k4">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">04</span><span>Persistent HPV infection is the main cause of:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k4" value="Cervical cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Cervical cancer</span></label>
+<label class="choice"><input type="radio" name="k4" value="Breast cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Breast cancer</span></label>
+<label class="choice"><input type="radio" name="k4" value="Ovarian cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Ovarian cancer</span></label>
+<label class="choice"><input type="radio" name="k4" value="Leukemia" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Leukemia</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k5">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">05</span><span>HPV can cause:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k5" value="Only genital warts and cervical cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Only genital warts and cervical cancer</span></label>
+<label class="choice"><input type="radio" name="k5" value="Anal cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Anal cancer</span></label>
+<label class="choice"><input type="radio" name="k5" value="Oropharyngeal cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Oropharyngeal cancer</span></label>
+<label class="choice"><input type="radio" name="k5" value="All of the above" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">All of the above</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k6">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">06</span><span>Which HPV types are most commonly associated with cervical cancer?</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k6" value="HPV 16 and 18" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 16 and 18</span></label>
+<label class="choice"><input type="radio" name="k6" value="HPV 6 and 11" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 6 and 11</span></label>
+<label class="choice"><input type="radio" name="k6" value="HPV 1 and 2" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 1 and 2</span></label>
+<label class="choice"><input type="radio" name="k6" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k7">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">07</span><span>Which HPV types commonly cause genital warts?</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k7" value="HPV 16 and 18" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 16 and 18</span></label>
+<label class="choice"><input type="radio" name="k7" value="HPV 6 and 11" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 6 and 11</span></label>
+<label class="choice"><input type="radio" name="k7" value="HPV 31 and 33" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">HPV 31 and 33</span></label>
+<label class="choice"><input type="radio" name="k7" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k8">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">08</span><span>The HPV vaccine is most effective when given:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k8" value="Before sexual debut" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Before sexual debut</span></label>
+<label class="choice"><input type="radio" name="k8" value="After HPV infection" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">After HPV infection</span></label>
+<label class="choice"><input type="radio" name="k8" value="Only after marriage" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Only after marriage</span></label>
+<label class="choice"><input type="radio" name="k8" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k9">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">09</span><span>The HPV vaccine can be given to individuals who are already sexually active.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k9" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k9" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k9" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k10">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">10</span><span>HPV vaccination is recommended for:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k10" value="Females only" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Females only</span></label>
+<label class="choice"><input type="radio" name="k10" value="Males only" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Males only</span></label>
+<label class="choice"><input type="radio" name="k10" value="Both males and females" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Both males and females</span></label>
+<label class="choice"><input type="radio" name="k10" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k11">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">11</span><span>HPV vaccine is included in India&#x27;s Universal Immunization Programme nationwide.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k11" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k11" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k11" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k12">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">12</span><span>HPV vaccine can be given during pregnancy.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k12" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k12" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k12" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k13">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">13</span><span>Multiple doses of HPV vaccine may be required depending on age.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k13" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k13" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k13" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k14">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">14</span><span>HPV vaccine treats an existing HPV infection.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k14" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k14" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k14" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k15">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">15</span><span>HPV vaccination eliminates the need for cervical cancer screening.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k15" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k15" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k15" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k16">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">16</span><span>Even vaccinated individuals should practise safe sexual behaviour.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k16" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k16" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k16" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k17">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">17</span><span>How many doses are recommended for individuals aged 9–14 years?</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k17" value="One" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">One</span></label>
+<label class="choice"><input type="radio" name="k17" value="Two" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Two</span></label>
+<label class="choice"><input type="radio" name="k17" value="Three" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Three</span></label>
+<label class="choice"><input type="radio" name="k17" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k18">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">18</span><span>HPV vaccination with regular cervical screening is the best method to prevent HPV-related cervical cancer.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k18" value="True" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">True</span></label>
+<label class="choice"><input type="radio" name="k18" value="False" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">False</span></label>
+<label class="choice"><input type="radio" name="k18" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k19">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">19</span><span>Most HPV infections are:</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="k19" value="Cleared spontaneously by the immune system" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Cleared spontaneously by the immune system</span></label>
+<label class="choice"><input type="radio" name="k19" value="Always progress to cervical cancer" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Always progress to cervical cancer</span></label>
+<label class="choice"><input type="radio" name="k19" value="Always require antiviral treatment" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Always require antiviral treatment</span></label>
+<label class="choice"><input type="radio" name="k19" value="Don&#x27;t know" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Don&#x27;t know</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="k20">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">20</span><span>Select the risk factor(s) for HPV infection:</span></legend>
+<p class="question-hint">Select all that apply.</p>
+<div class="choice-list">
+<label class="choice"><input type="checkbox" name="k20" value="Early onset of sexual activity"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Early onset of sexual activity</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Multiple sexual partners"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Multiple sexual partners</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Regular physical exercise"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Regular physical exercise</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Having a partner with multiple sexual partners"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Having a partner with multiple sexual partners</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Immunosuppression (e.g., HIV infection)"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Immunosuppression (e.g., HIV infection)</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Hypertension"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Hypertension</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Lack of HPV vaccination"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Lack of HPV vaccination</span></label>
+<label class="choice"><input type="checkbox" name="k20" value="Failure to undergo regular cervical cancer screening"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Failure to undergo regular cervical cancer screening</span></label>
+</div>
+</fieldset>
+</article></div>
+    </section>
+
+    <section class="form-section" id="section-c">
+      <div class="section-heading">
+        <div class="section-letter">C</div>
+        <div><p class="eyebrow">SECTION C</p><h2>Attitude towards HPV vaccination</h2><p>For each statement, select one response on the five-point scale.</p></div>
+      </div>
+      <div class="scale-key" aria-label="Response scale"><span><b>1</b> Strongly disagree</span><span><b>2</b> Disagree</span><span><b>3</b> Neutral</span><span><b>4</b> Agree</span><span><b>5</b> Strongly agree</span></div>
+      <div class="question-stack"><article class="question-card" data-qid="c1">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">01</span><span>HPV vaccination is an effective way to prevent cervical cancer.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c1" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c1" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c1" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c1" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c1" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c2">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">02</span><span>Healthcare professionals have a responsibility to educate the public about HPV vaccination.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c2" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c2" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c2" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c2" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c2" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c3">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">03</span><span>Increasing public awareness will improve HPV vaccine acceptance.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c3" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c3" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c3" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c3" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c3" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c4">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">04</span><span>HPV vaccination should be included in health education programmes and National Immunization Programmes.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c4" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c4" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c4" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c4" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c4" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c5">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">05</span><span>HPV vaccination is socially acceptable.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c5" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c5" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c5" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c5" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c5" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c6">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">06</span><span>I believe the benefits of HPV vaccination outweigh its risks.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c6" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c6" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c6" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c6" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c6" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c7">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">07</span><span>HPV vaccination should be promoted equally among males and females.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c7" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c7" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c7" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c7" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c7" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="c8">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">08</span><span>I would recommend HPV vaccination to my family and friends.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="c8" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="c8" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="c8" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="c8" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="c8" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article></div>
+    </section>
+
+    <section class="form-section" id="section-d">
+      <div class="section-heading">
+        <div class="section-letter">D</div>
+        <div><p class="eyebrow">SECTION D</p><h2>Acceptance of HPV vaccination</h2><p>Your vaccination status is taken from Section A. If you selected “No,” answer the first question below as well.</p></div>
+      </div>
+      <div class="question-stack"><article class="question-card conditional-question" data-qid="d1" data-conditional="unvaccinated">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">01</span><span>If you have not received any HPV vaccine dose, are you willing to receive HPV vaccination?</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="d1" value="Definitely yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely yes</span></label>
+<label class="choice"><input type="radio" name="d1" value="Probably yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably yes</span></label>
+<label class="choice"><input type="radio" name="d1" value="Not sure" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Not sure</span></label>
+<label class="choice"><input type="radio" name="d1" value="Probably no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably no</span></label>
+<label class="choice"><input type="radio" name="d1" value="Definitely no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely no</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="d2">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">02</span><span>I am willing to pay for the HPV vaccine if it is not provided free of charge.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="d2" value="Definitely yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely yes</span></label>
+<label class="choice"><input type="radio" name="d2" value="Probably yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably yes</span></label>
+<label class="choice"><input type="radio" name="d2" value="Not sure" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Not sure</span></label>
+<label class="choice"><input type="radio" name="d2" value="Probably no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably no</span></label>
+<label class="choice"><input type="radio" name="d2" value="Definitely no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely no</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="d3">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">03</span><span>If HPV vaccine is available free of cost, would you accept it?</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="d3" value="Definitely yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely yes</span></label>
+<label class="choice"><input type="radio" name="d3" value="Probably yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably yes</span></label>
+<label class="choice"><input type="radio" name="d3" value="Not sure" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Not sure</span></label>
+<label class="choice"><input type="radio" name="d3" value="Probably no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably no</span></label>
+<label class="choice"><input type="radio" name="d3" value="Definitely no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely no</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="d4">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">04</span><span>I would accept the HPV vaccine even if multiple doses (3) are required.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="d4" value="Definitely yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely yes</span></label>
+<label class="choice"><input type="radio" name="d4" value="Probably yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably yes</span></label>
+<label class="choice"><input type="radio" name="d4" value="Not sure" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Not sure</span></label>
+<label class="choice"><input type="radio" name="d4" value="Probably no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably no</span></label>
+<label class="choice"><input type="radio" name="d4" value="Definitely no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely no</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="d5">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">05</span><span>I would receive the HPV vaccine if it is included in the National Immunization Programme.</span></legend>
+<p class="question-hint">Select one answer.</p>
+<div class="choice-list">
+<label class="choice"><input type="radio" name="d5" value="Definitely yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely yes</span></label>
+<label class="choice"><input type="radio" name="d5" value="Probably yes" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably yes</span></label>
+<label class="choice"><input type="radio" name="d5" value="Not sure" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Not sure</span></label>
+<label class="choice"><input type="radio" name="d5" value="Probably no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Probably no</span></label>
+<label class="choice"><input type="radio" name="d5" value="Definitely no" required><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">Definitely no</span></label>
+</div>
+</fieldset>
+</article></div>
+    </section>
+
+    <section class="form-section" id="section-e">
+      <div class="section-heading">
+        <div class="section-letter">E</div>
+        <div><p class="eyebrow">SECTION E</p><h2>Barriers to HPV vaccination</h2><p>Use the same response scale: 1 = Strongly disagree and 5 = Strongly agree.</p></div>
+      </div>
+      <div class="question-stack"><article class="question-card" data-qid="e1">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">01</span><span>The cost of the HPV vaccine prevents me from getting vaccinated.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e1" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e1" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e1" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e1" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e1" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e2">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">02</span><span>I am concerned about vaccine side effects.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e2" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e2" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e2" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e2" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e2" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e3">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">03</span><span>I do not have enough information about the HPV vaccine.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e3" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e3" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e3" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e3" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e3" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e4">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">04</span><span>I believe I am not at risk of HPV infection.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e4" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e4" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e4" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e4" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e4" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e5">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">05</span><span>Lack of recommendation by healthcare professionals discourages me.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e5" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e5" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e5" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e5" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e5" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e6">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">06</span><span>Religious or cultural beliefs may influence my decision.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e6" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e6" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e6" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e6" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e6" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e7">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">07</span><span>The need for multiple vaccine doses discourages me from getting vaccinated.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e7" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e7" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e7" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e7" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e7" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e8">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">08</span><span>Limited access to vaccination services is a barrier.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e8" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e8" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e8" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e8" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e8" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e9">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">09</span><span>Social stigma associated with HPV vaccination discourages me.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e9" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e9" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e9" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e9" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e9" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e10">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">10</span><span>I believe HPV vaccination encourages risky sexual behaviour.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e10" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e10" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e10" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e10" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e10" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article>
+<article class="question-card" data-qid="e11">
+<fieldset class="question-fieldset">
+<legend><span class="question-index">11</span><span>I would be more willing to receive HPV vaccination if more awareness programmes were conducted.</span></legend>
+<p class="question-hint">Select one response.</p>
+<div class="scale-options" role="radiogroup">
+<label class="scale-choice" title="Strongly disagree"><input type="radio" name="e11" value="1" required><span class="scale-number">1</span><span class="scale-label">Strongly disagree</span></label>
+<label class="scale-choice" title="Disagree"><input type="radio" name="e11" value="2" required><span class="scale-number">2</span><span class="scale-label">Disagree</span></label>
+<label class="scale-choice" title="Neutral"><input type="radio" name="e11" value="3" required><span class="scale-number">3</span><span class="scale-label">Neutral</span></label>
+<label class="scale-choice" title="Agree"><input type="radio" name="e11" value="4" required><span class="scale-number">4</span><span class="scale-label">Agree</span></label>
+<label class="scale-choice" title="Strongly agree"><input type="radio" name="e11" value="5" required><span class="scale-number">5</span><span class="scale-label">Strongly agree</span></label>
+</div>
+</fieldset>
+</article></div>
+    </section>
+
+    <section class="submit-panel">
+      <div class="consent-box">
+        <label class="consent-choice"><input type="checkbox" name="consent" value="yes" required><span class="consent-mark" aria-hidden="true"></span><span><strong>Participation confirmation <span class="required-star">*</span></strong><small>I have reviewed the study information provided by the study team, understand that my name and university registration number identify me, and voluntarily agree to participate.</small></span></label>
+      </div>
+      <div class="submit-row">
+        <div><strong>Preview only</strong><p>Submission is disabled; no answers are collected.</p></div>
+        <button class="button button-primary submit-button" type="submit" disabled>Submission disabled</button>
+      </div>
+    </section>
+  </form>
+  <footer class="page-footer"><span>HPV vaccination questionnaire</span><span>Preview only — no responses are collected.</span></footer>
+</main>
+</body>
+</html>
